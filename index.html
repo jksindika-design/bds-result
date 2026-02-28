@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>තෙළුල්ල ශ්‍රී බෝධිරාජ දහම් පාසල</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@300;400;600;700;900&family=Noto+Sans+Sinhala:wght@300;400;600&display=swap');
+
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D97E;
+    --gold-dark: #A0821A;
+    --maroon: #6B0F1A;
+    --maroon-dark: #4A0A12;
+    --cream: #FDF6E3;
+    --blue-deep: #1A237E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    background: linear-gradient(135deg, #0D1B2A 0%, #1A237E 40%, #0D1B2A 100%);
+    min-height: 100vh;
+    color: var(--cream);
+  }
+
+  /* BANNER */
+  .banner {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 30%, #8B1A2A 50%, var(--maroon) 70%, var(--maroon-dark) 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--gold);
+  }
+  .banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(212,175,55,0.05) 20px, rgba(212,175,55,0.05) 40px);
+  }
+  .banner-stripes { display: flex; height: 14px; }
+  .banner-stripes span { flex: 1; }
+  .s1{background:#0033A0;} .s2{background:#FFD700;} .s3{background:#CC0000;} .s4{background:#FF6600;}
+
+  .banner-inner {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; padding: 28px 40px;
+  }
+  .dharma-wheel { width: 90px; height: 90px; flex-shrink: 0; animation: spin 20s linear infinite; }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  .banner-text { text-align: center; }
+  .banner-title-1 {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(212,175,55,0.5);
+    line-height: 1.4;
+  }
+  .banner-title-2 {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    color: #FFF9C4;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.8);
+    margin-top: 8px;
+  }
+  .banner-divider {
+    width: 80%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 10px auto;
+  }
+
+  /* NAV */
+  .nav { display: flex; justify-content: center; gap: 12px; padding: 20px; flex-wrap: wrap; }
+  .nav-btn {
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+    border: 1.5px solid rgba(212,175,55,0.4);
+    color: var(--gold-light);
+    padding: 10px 28px; border-radius: 50px;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--maroon-dark); border-color: var(--gold);
+    box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    transform: translateY(-2px); font-weight: 700;
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 20px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,175,55,0.25);
+    border-radius: 16px; padding: 28px; margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .card-title {
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1.25rem; color: var(--gold-light);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+    padding-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 0.9rem; color: var(--gold-light); margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(212,175,55,0.3);
+    border-radius: 10px; padding: 12px 16px;
+    color: #fff;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.95rem; outline: none; transition: border-color 0.3s;
+  }
+  .form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.15); }
+  .form-select {
+    background: rgba(20,20,40,0.95);
+    border: 1.5px solid rgba(212,175,55,0.3);
+    border-radius: 10px; padding: 12px 16px;
+    color: #fff;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.95rem; outline: none; cursor: pointer; transition: border-color 0.3s;
+  }
+  .form-select:focus { border-color: var(--gold); }
+  .form-select option { background: #1a1a2e; }
+
+  .btn {
+    padding: 13px 24px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    border: none; border-radius: 10px;
+    color: var(--maroon-dark);
+    font-family: 'Noto Serif Sinhala', serif;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(212,175,55,0.3);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.5); }
+  .btn-sm { padding: 8px 20px; font-size: 0.85rem; border-radius: 8px; }
+  .btn-success { background: linear-gradient(135deg, #1b5e20, #43a047); color: #fff; }
+  .btn-blue { background: linear-gradient(135deg, #1565c0, #1e88e5); color: #fff; }
+
+  .alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 0.9rem; }
+  .alert-error { background: rgba(183,28,28,0.3); border: 1px solid #e53935; color: #ef9a9a; }
+  .alert-success { background: rgba(27,94,32,0.3); border: 1px solid #43a047; color: #a5d6a7; }
+
+  /* LOGIN */
+  .login-wrap { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+  .login-box {
+    background: linear-gradient(135deg, rgba(107,15,26,0.6), rgba(26,35,126,0.6));
+    border: 2px solid var(--gold); border-radius: 20px;
+    padding: 40px; width: 100%; max-width: 420px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(212,175,55,0.2);
+  }
+  .login-title { font-family: 'Noto Serif Sinhala', serif; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 6px; }
+  .login-sub { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 28px; }
+
+  /* STUDENT INPUT */
+  .student-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .student-name-inp { flex: 1; min-width: 150px; }
+  .marks-inp { width: 90px; }
+  .remove-btn {
+    background: rgba(183,28,28,0.5); border: 1px solid #e53935;
+    color: #ef9a9a; border-radius: 8px; width: 34px; height: 34px;
+    cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .remove-btn:hover { background: rgba(183,28,28,0.8); }
+  .add-student-btn {
+    background: rgba(27,94,32,0.3);
+    border: 1.5px dashed rgba(67,160,71,0.6);
+    color: #a5d6a7; border-radius: 10px;
+    padding: 10px 20px; cursor: pointer;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.9rem; transition: all 0.3s; width: 100%; margin-bottom: 16px;
+  }
+  .add-student-btn:hover { background: rgba(27,94,32,0.5); border-color: #43a047; }
+
+  /* GRADE GRID */
+  .grade-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+  .grade-btn {
+    background: linear-gradient(135deg, rgba(107,15,26,0.5), rgba(26,35,126,0.5));
+    border: 1.5px solid rgba(212,175,55,0.3);
+    border-radius: 12px; padding: 16px 10px; text-align: center;
+    cursor: pointer; transition: all 0.3s; color: var(--cream);
+    font-family: 'Noto Serif Sinhala', serif;
+  }
+  .grade-btn:hover {
+    background: linear-gradient(135deg, var(--maroon), var(--blue-deep));
+    border-color: var(--gold); box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+    transform: translateY(-3px);
+  }
+  .grade-btn .gnum { font-size: 1.8rem; font-weight: 900; color: var(--gold-light); display: block; }
+  .grade-btn .glbl { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+  .grade-btn .gcnt { font-size: 0.72rem; color: var(--gold-light); margin-top: 4px; display: block; }
+
+  /* RESULTS TABLE */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+    color: var(--gold-light); padding: 12px 14px;
+    font-family: 'Noto Serif Sinhala', serif; font-size: 0.9rem;
+    text-align: center; border-bottom: 2px solid var(--gold);
+  }
+  td { padding: 10px 14px; text-align: center; font-size: 0.9rem; border-bottom: 1px solid rgba(212,175,55,0.1); }
+  tr:hover td { background: rgba(212,175,55,0.06); }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .r1 { color: #FFD700; font-weight: 900; }
+  .r2 { color: #C0C0C0; font-weight: 700; }
+  .r3 { color: #CD7F32; font-weight: 700; }
+
+  /* TOP 3 */
+  .top-3 { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+  .top-card {
+    flex: 1; min-width: 130px;
+    background: linear-gradient(135deg, rgba(107,15,26,0.5), rgba(26,35,126,0.5));
+    border-radius: 14px; padding: 18px; text-align: center;
+    border: 1.5px solid rgba(212,175,55,0.3);
+  }
+  .top-card.first { border-color: #FFD700; box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+  .top-card.second { border-color: #C0C0C0; }
+  .top-card.third { border-color: #CD7F32; }
+  .top-medal { font-size: 2.4rem; }
+  .top-name { font-family: 'Noto Serif Sinhala', serif; font-size: 1rem; color: var(--cream); margin: 6px 0; }
+  .top-marks { font-size: 1.6rem; font-weight: 900; color: var(--gold-light); }
+
+  .logout-btn {
+    float: right;
+    background: rgba(183,28,28,0.4); border: 1px solid #e53935;
+    color: #ef9a9a; padding: 8px 18px; border-radius: 8px;
+    cursor: pointer; font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.85rem; transition: all 0.3s;
+  }
+  .logout-btn:hover { background: rgba(183,28,28,0.7); }
+
+  .teacher-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 20px; padding: 4px 14px;
+    font-size: 0.85rem; color: var(--gold-light); margin-bottom: 20px;
+  }
+
+  .info-strip {
+    background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 10px; padding: 10px 16px;
+    font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-bottom: 16px;
+  }
+
+  .empty-state { text-align: center; padding: 40px; color: rgba(255,255,255,0.4); }
+  .empty-state .ei { font-size: 3rem; margin-bottom: 10px; }
+
+  .grade-select-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .grade-select-wrap label { color: var(--gold-light); font-family: 'Noto Serif Sinhala', serif; font-size: 1rem; }
+
+  @media(max-width:600px) {
+    .banner-inner { flex-direction: column; padding: 20px; }
+    .dharma-wheel { width: 60px; height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-stripes">
+    <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span>
+    <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span>
+  </div>
+  <div class="banner-inner">
+    <svg class="dharma-wheel" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="50" cy="50" r="8" fill="#D4AF37"/><circle cx="50" cy="50" r="4" fill="#6B0F1A"/>
+      <g stroke="#D4AF37" stroke-width="2.5" fill="none">
+        <line x1="50" y1="4" x2="50" y2="96"/><line x1="4" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="83" y2="83"/><line x1="83" y1="17" x2="17" y2="83"/>
+      </g>
+      <g fill="#D4AF37">
+        <polygon points="50,6 54,18 46,18"/><polygon points="94,50 82,54 82,46"/>
+        <polygon points="50,94 46,82 54,82"/><polygon points="6,50 18,46 18,54"/>
+        <polygon points="19,19 28,26 21,33"/><polygon points="81,19 79,31 72,24"/>
+        <polygon points="81,81 72,74 79,67"/><polygon points="19,81 21,69 28,76"/>
+      </g>
+    </svg>
+    <div class="banner-text">
+      <div class="banner-title-1">🙏 තෙළුල්ල ශ්‍රී බෝධිරාජ දහම් පාසල 🙏</div>
+      <div class="banner-divider"></div>
+      <div class="banner-title-2">✦ දහම් පාසල් වාර විභාග ප්‍රථිපල - 2026 ✦</div>
+    </div>
+    <svg class="dharma-wheel" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#D4AF37" stroke-width="3"/>
+      <circle cx="50" cy="50" r="8" fill="#D4AF37"/><circle cx="50" cy="50" r="4" fill="#6B0F1A"/>
+      <g stroke="#D4AF37" stroke-width="2.5" fill="none">
+        <line x1="50" y1="4" x2="50" y2="96"/><line x1="4" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="83" y2="83"/><line x1="83" y1="17" x2="17" y2="83"/>
+      </g>
+      <g fill="#D4AF37">
+        <polygon points="50,6 54,18 46,18"/><polygon points="94,50 82,54 82,46"/>
+        <polygon points="50,94 46,82 54,82"/><polygon points="6,50 18,46 18,54"/>
+        <polygon points="19,19 28,26 21,33"/><polygon points="81,19 79,31 72,24"/>
+        <polygon points="81,81 72,74 79,67"/><polygon points="19,81 21,69 28,76"/>
+      </g>
+    </svg>
+  </div>
+  <div class="banner-stripes">
+    <span class="s4"></span><span class="s3"></span><span class="s2"></span><span class="s1"></span>
+    <span class="s4"></span><span class="s3"></span><span class="s2"></span><span class="s1"></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('results')">📊 ප්‍රතිපල බලන්න</button>
+  <button class="nav-btn" onclick="showSection('teacher-login')">🔐 ගුරු පිවිසුම</button>
+</div>
+
+<!-- PUBLIC RESULTS -->
+<div class="section active" id="results">
+  <div class="card">
+    <div class="card-title"><span>📚</span> බුද්ධ ධර්මය — 2026 පළමු වාර විභාග ප්‍රතිපල</div>
+    <div class="grade-select-wrap">
+      <label>ශ්‍රේණිය:</label>
+      <select class="form-select" id="pub-grade" onchange="loadPublicResults()" style="max-width:200px">
+        <option value="">-- ශ්‍රේණිය තෝරන්න --</option>
+        <option value="1">1 ශ්‍රේණිය</option><option value="2">2 ශ්‍රේණිය</option>
+        <option value="3">3 ශ්‍රේණිය</option><option value="4">4 ශ්‍රේණිය</option>
+        <option value="5">5 ශ්‍රේණිය</option><option value="6">6 ශ්‍රේණිය</option>
+        <option value="7">7 ශ්‍රේණිය</option><option value="8">8 ශ්‍රේණිය</option>
+        <option value="9">9 ශ්‍රේණිය</option><option value="10">10 ශ්‍රේණිය</option>
+        <option value="11">ද.පා.අවසාන ශ්‍රේණිය</option>
+      </select>
+    </div>
+  <footer>
+            <div id="pub-area"><div class="empty-state"><div class="ei">📖</div>ශ්‍රේණිය තෝරා ප්‍රතිපල බලන්න</div></div>
+  </div>
+</div>
+		    </div>
+
+<!-- TEACHER LOGIN -->
+<div class="section" id="teacher-login">
+  <div class="login-wrap">
+    <div class="login-box">
+      <div style="font-size:3rem;margin-bottom:12px">🔐</div>
+      <div class="login-title">ගුරු පිවිසුම</div>
+      <div class="login-sub">ගුරුවරයාට පමණි — Teachers Only</div>
+      <div id="login-alert"></div>
+      <div class="form-group">
+        <label class="form-label">පරිශීලක නාමය</label>
+        <input class="form-input" type="text" id="uname" placeholder="username" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label class="form-label">රහස් වචනය</label>
+        <input class="form-input" type="password" id="pw" placeholder="••••••••">
+      </div>
+      <button class="btn" style="width:100%" onclick="doLogin()">පිවිසෙන්න 🙏</button>
+      <div style="margin-top:14px;font-size:0.75rem;color:rgba(255,255,255,0.35)"><p>&copyපරිගණක සහ දහම් පාසල් ගුරු ජේ.කේ.එස්. ඉන්දික.</P><P>තෙළුල්ල ශ්‍රී බෝධිරාජ දහම් පාසල. </P></div>
+    </div>
+  </div>
+</div>
+
+
+             
+	
+		 
+
+
+
+<!-- TEACHER DASHBOARD -->
+<div class="section" id="teacher-dashboard">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div class="teacher-badge">🏫 ගුරු මධ්‍යස්ථානය</div>
+    <button class="logout-btn" onclick="doLogout()">ඉවත් වන්න ✕</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>✏️</span> ලකුණු ඇතුළත් කිරීම</div>
+    <div class="info-strip">ශ්‍රේණිය තෝරා සිසුන්ගේ නාම සහ බුද්ධ ධර්මය ලකුණු ඇතුළත් කරන්න. ලකුණු 0-100 අතර විය යුතුය.</div>
+    <div class="form-group" style="max-width:220px">
+      <label class="form-label">ශ්‍රේණිය</label>
+      <select class="form-select" id="t-grade" onchange="loadTeacherGrade()">
+        <option value="">-- ශ්‍රේණිය --</option>
+        <option value="1">1 ශ්‍රේණිය</option><option value="2">2 ශ්‍රේණිය</option>
+        <option value="3">3 ශ්‍රේණිය</option><option value="4">4 ශ්‍රේණිය</option>
+        <option value="5">5 ශ්‍රේණිය</option><option value="6">6 ශ්‍රේණිය</option>
+        <option value="7">7 ශ්‍රේණිය</option><option value="8">8 ශ්‍රේණිය</option>
+        <option value="9">9 ශ්‍රේණිය</option><option value="10">10 ශ්‍රේණිය</option>
+        <option value="11">ද.පා.අවසාන ශ්‍රේණිය</option>
+      </select>
+    </div>
+    <div id="entry-area" style="display:none">
+      <div id="students-list"></div>
+      <button class="add-student-btn" onclick="addRow()">+ සිසුවකු එකතු කරන්න</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-success" onclick="saveMarks()">💾 සුරකින්න</button>
+        <button class="btn btn-sm btn-blue" onclick="clearGrade()">🗑️ ශ්‍රේණිය හිස් කරන්න</button>
+      </div>
+      <div id="save-msg" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📊</span> සියලු ශ්‍රේණිවල සාරාංශය</div>
+    <div class="grade-grid" id="summary-grid"></div>
+  </div>
+</div>
+
+<script>
+const CREDS = { u:'teacher', p:'Bodiraja1986' };
+let loggedIn = false;
+let db = {};
+let rc = 0;
+
+function loadDB(){ try{ db=JSON.parse(localStorage.getItem('bodhiraja_db')||'{}'); }catch(e){db={};} }
+function saveDB(){ localStorage.setItem('bodhiraja_db', JSON.stringify(db)); }
+loadDB();
+
+function showSection(id){
+  if(id==='teacher-login' && loggedIn) id='teacher-dashboard';
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='results') document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  else if(id==='teacher-login'||id==='teacher-dashboard') document.querySelectorAll('.nav-btn')[1].classList.add('active');
+  if(id==='teacher-dashboard') buildSummary();
+}
+
+function doLogin(){
+  const u=document.getElementById('uname').value.trim();
+  const p=document.getElementById('pw').value;
+  if(u===CREDS.u && p===CREDS.p){
+    loggedIn=true; showSection('teacher-dashboard');
+  } else {
+    document.getElementById('login-alert').innerHTML='<div class="alert alert-error">❌ Username හෝ Password වැරදිය!</div>';
+  }
+}
+function doLogout(){
+  loggedIn=false;
+  document.getElementById('t-grade').value='';
+  document.getElementById('entry-area').style.display='none';
+  document.getElementById('uname').value='';
+  document.getElementById('pw').value='';
+  document.getElementById('login-alert').innerHTML='';
+  showSection('teacher-login');
+}
+
+document.getElementById('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+document.getElementById('uname').addEventListener('keydown',e=>{ if(e.key==='Enter') doLogin(); });
+
+function loadTeacherGrade(){
+  const g=document.getElementById('t-grade').value;
+  if(!g){ document.getElementById('entry-area').style.display='none'; return; }
+  document.getElementById('entry-area').style.display='block';
+  document.getElementById('save-msg').innerHTML='';
+  const list=document.getElementById('students-list');
+  list.innerHTML=''; rc=0;
+  const students=db[g]||[];
+  if(students.length===0){ addRow(); return; }
+  students.forEach(s=>addRow(s.name, s.marks));
+}
+
+function addRow(name='',marks=''){
+  const list=document.getElementById('students-list');
+  const n=list.children.length+1;
+  const div=document.createElement('div');
+  div.className='student-row';
+  div.innerHTML=`
+    <span style="color:var(--gold-light);font-weight:600;min-width:26px;">#${n}</span>
+    <input class="form-input student-name-inp" type="text" placeholder="සිසුගේ නම" value="${name}">
+    <input class="form-input marks-inp" type="number" placeholder="ලකුණු" min="0" max="100" value="${marks}">
+    <button class="remove-btn" onclick="this.parentElement.remove();reIdx()">✕</button>`;
+  list.appendChild(div);
+}
+
+function reIdx(){
+  document.querySelectorAll('.student-row').forEach((r,i)=>{
+    const s=r.querySelector('span'); if(s) s.textContent='#'+(i+1);
+  });
+}
+
+function saveMarks(){
+  const g=document.getElementById('t-grade').value;
+  if(!g) return;
+  const rows=document.querySelectorAll('.student-row');
+  const data=[]; let err=false;
+  rows.forEach(r=>{
+    const name=r.querySelector('input[type=text]').value.trim();
+    const mval=r.querySelector('input[type=number]').value.trim();
+    if(name){
+      const m=parseInt(mval);
+      if(mval===''||isNaN(m)||m<0||m>100){ err=true; return; }
+      data.push({name,marks:m});
+    }
+  });
+  if(err){ document.getElementById('save-msg').innerHTML='<div class="alert alert-error">⚠️ ලකුණු 0-100 අතර ඇතුළත් කරන්න</div>'; return; }
+  db[g]=data; saveDB();
+  document.getElementById('save-msg').innerHTML='<div class="alert alert-success">✅ සාර්ථකව සුරැකිණි! ('+ data.length+' සිසුන්)</div>';
+  buildSummary();
+  setTimeout(()=>{ document.getElementById('save-msg').innerHTML=''; },3000);
+}
+
+function clearGrade(){
+  const g=document.getElementById('t-grade').value; if(!g) return;
+  if(confirm(g+' ශ්‍රේණියේ සියලු දත්ත ඉවත් කරන්නද?')){
+    db[g]=[]; saveDB();
+    document.getElementById('students-list').innerHTML=''; addRow(); buildSummary();
+  }
+}
+
+function buildSummary(){
+  const c=document.getElementById('summary-grid'); c.innerHTML='';
+  for(let g=1;g<=11;g++){
+    const students=db[g]||[];
+    const div=document.createElement('div');
+    div.className='grade-btn';
+    div.onclick=()=>{ document.getElementById('t-grade').value=g; loadTeacherGrade(); };
+    div.innerHTML=`<span class="gnum">${g}</span><span class="glbl">ශ්‍රේණිය</span><span class="gcnt">${students.length} සිසුන්</span>`;
+    c.appendChild(div);
+  }
+}
+
+function loadPublicResults(){
+  loadDB();
+  const g=document.getElementById('pub-grade').value;
+  const area=document.getElementById('pub-area');
+  if(!g){ area.innerHTML='<div class="empty-state"><div class="ei">📖</div>ශ්‍රේණිය තෝරා ප්‍රතිපල බලන්න</div>'; return; }
+  const raw=db[g]||[];
+  if(raw.length===0){
+    area.innerHTML='<div class="empty-state"><div class="ei">🔍</div>'+g+' ශ්‍රේණිය සඳහා තවම ලකුණු ඇතුළත් කර නොමැත.</div>';
+    return;
+  }
+  const sorted=[...raw].sort((a,b)=>b.marks-a.marks);
+  let curRank=1;
+  const ranked=sorted.map((s,i)=>{
+    if(i>0 && s.marks<sorted[i-1].marks) curRank=i+1;
+    return {...s, rank:curRank};
+  });
+
+  const medals=['🥇','🥈','🥉'];
+  const mCls=['first','second','third'];
+  const top3=ranked.slice(0,Math.min(3,ranked.length));
+  let t3='<div class="top-3">';
+  top3.forEach((s,i)=>{
+    t3+=`<div class="top-card ${mCls[i]}">
+      <div class="top-medal">${medals[i]}</div>
+      <div class="top-name">${s.name}</div>
+      <div class="top-marks">${s.marks}</div>
+      <div style="font-size:0.8rem;color:rgba(255,255,255,0.5)">${i+1} වන ස්ථානය</div>
+    </div>`;
+  });
+  t3+='</div>';
+
+  let rows='';
+  ranked.forEach(s=>{
+    const rc=s.rank===1?'r1':s.rank===2?'r2':s.rank===3?'r3':'';
+    const med=s.rank===1?'🥇':s.rank===2?'🥈':s.rank===3?'🥉':'';
+    const avg=sorted.reduce((a,b)=>a+b.marks,0)/sorted.length;
+    rows+=`<tr>
+      <td class="${rc}">${med} ${s.rank}</td>
+      <td style="text-align:left;font-family:'Noto Serif Sinhala',serif">${s.name}</td>
+      <td><strong class="${rc}">${s.marks}</strong><span style="color:rgba(255,255,255,0.4)">/100</span></td>
+      <td>${getGrade(s.marks)}</td>
+      <td>${s.marks>=avg?'<span style="color:#69f0ae">↑</span>':'<span style="color:#ef9a9a">↓</span>'}</td>
+    </tr>`;
+  });
+
+  const avg=(sorted.reduce((a,b)=>a+b.marks,0)/sorted.length).toFixed(1);
+  const highest=sorted[0].marks;
+  const lowest=sorted[sorted.length-1].marks;
+
+  area.innerHTML=`
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px">
+      <div style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:10px 16px;font-size:0.85rem">
+        👥 සිසුන්: <strong style="color:var(--gold-light)">${raw.length}</strong>
+      </div>
+      <div style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:10px 16px;font-size:0.85rem">
+        📈 සාමාන්‍ය: <strong style="color:var(--gold-light)">${avg}</strong>
+      </div>
+      <div style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:10px 16px;font-size:0.85rem">
+        🏆 ඉහළ: <strong style="color:#69f0ae">${highest}</strong>
+      </div>
+      <div style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:10px;padding:10px 16px;font-size:0.85rem">
+        📉 පහළ: <strong style="color:#ef9a9a">${lowest}</strong>
+      </div>
+    </div>
+    ${top3.length>=2?t3:''}
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>ස්ථානය</th><th>සිසුගේ නම</th><th>ලකුණු</th><th>ශ්‍රේණිය</th><th>සාමාන්‍ය</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function getGrade(m){
+  if(m>=85) return '<span style="color:#69f0ae;font-weight:700">A+</span>';
+  if(m>=75) return '<span style="color:#40c4ff;font-weight:700">A</span>';
+  if(m>=65) return '<span style="color:#ffff00;font-weight:700">B</span>';
+  if(m>=55) return '<span style="color:#ffd740;font-weight:700">C</span>';
+  if(m>=35) return '<span style="color:#ff9800;font-weight:700">S</span>';
+  return '<span style="color:#ff5252;font-weight:700">W</span>';
+}
+</script>
+</body>
+</html>
